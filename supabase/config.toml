@@ -1,0 +1,13 @@
+project_id = "hogkfvobburwctlzwxjw"
+
+[functions.generate-resume]
+verify_jwt = false
+
+[functions.scrape-linkedin]
+verify_jwt = false
+
+[functions.analyze-job]
+verify_jwt = false
+
+[functions.analyze-profile]
+verify_jwt = false
