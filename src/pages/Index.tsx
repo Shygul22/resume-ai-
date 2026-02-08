@@ -121,9 +121,9 @@ const Index = () => {
               onDownload={handleDownload}
               jobDescription={lastJobDescription}
             />
-            {/* Hidden preview for PDF generation - explicitly sized for Letter paper */}
-            <div className="fixed left-0 top-0 overflow-hidden" style={{ width: 0, height: 0 }}>
-              <div ref={downloadRef} style={{ width: "8.5in", backgroundColor: "white" }}>
+            {/* Hidden preview for PDF generation - off-screen but rendered fully */}
+            <div style={{ position: "absolute", left: "-10000px", top: 0 }}>
+              <div ref={downloadRef} style={{ width: "8.5in", backgroundColor: "white", minHeight: "11in", padding: "0" }}>
                 <ResumePreview data={resumeData} />
               </div>
             </div>

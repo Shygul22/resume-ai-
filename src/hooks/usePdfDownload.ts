@@ -16,12 +16,75 @@ export const usePdfDownload = () => {
       toast.loading("Generating PDF...", { id: "pdf-loading" });
 
       const element = downloadRef.current;
+
+      // Temporarily reveal to ensure rendering calculations are correct
+      const originalPosition = element.style.position;
+      const originalLeft = element.style.left;
+      const originalTop = element.style.top;
+
+      // We need to ensure it's visible for height calculations
+      // But Index.tsx handles visibility via a hidden container
+      // However, we need to modify margins for page breaks before capture
+
+      // 1. Smart Page Break Logic
+      const PAGE_HEIGHT_PX = 1056; // 11in * 96px/in approx
+      const SCALE = 1; // Calculations done at 1x scale
+
+      const contentElements = element.querySelectorAll(".resume-break-item");
+      const modifiedElements: { el: HTMLElement; originalMarginTop: string }[] = [];
+
+      let runningHeight = 0; // Cumulative height relative to the page start
+      let pageNumber = 1;
+
+      // Reset any previous modifications first
+      contentElements.forEach((el) => {
+        const htmlEl = el as HTMLElement;
+        htmlEl.style.marginTop = "";
+      });
+
+      // Calculate and apply spacers
+      // We need to account for the header height or any top content
+      // Let's iterate through direct children or known break items
+
+      // Better approach: Check top offset of each item relative to container
+      const containerTop = element.getBoundingClientRect().top;
+
+      contentElements.forEach((el) => {
+        const htmlEl = el as HTMLElement;
+        const rect = htmlEl.getBoundingClientRect();
+        const elementTopRef = rect.top - containerTop;
+        const elementHeight = rect.height;
+
+        // Check if this element crosses a page boundary
+        // Current page boundary is pageNumber * PAGE_HEIGHT_PX
+        const currentBottom = elementTopRef + elementHeight;
+        const pageBoundary = pageNumber * PAGE_HEIGHT_PX;
+
+        if (currentBottom > pageBoundary) {
+          // It crosses the line.
+          // Push it to the next page by adding margin-top
+          const spacer = pageBoundary - elementTopRef + 20; // 20px buffer
+          const originalMargin = htmlEl.style.marginTop;
+
+          htmlEl.style.marginTop = `${spacer}px`;
+          modifiedElements.push({ el: htmlEl, originalMarginTop: originalMargin });
+
+          pageNumber++;
+        }
+      });
+
+      // 2. Capture Content
       const canvas = await html2canvas(element, {
         scale: 2,
         useCORS: true,
-        logging: false,
+        logging: false, // console.log
         backgroundColor: "#ffffff",
-        windowWidth: 1200, // Ensure ample width for rendering
+        windowWidth: 1200,
+      });
+
+      // 3. Cleanup: Restore margins
+      modifiedElements.forEach(({ el, originalMarginTop }) => {
+        el.style.marginTop = originalMarginTop;
       });
 
       const imgData = canvas.toDataURL("image/png");

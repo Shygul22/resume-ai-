@@ -96,7 +96,7 @@ const ResumePreview = ({ data }: ResumePreviewProps) => {
             </h2>
             <div className="space-y-4">
               {data.experience.map((exp) => (
-                <div key={exp.id} className="border-l-2 border-secondary pl-4">
+                <div key={exp.id} className="border-l-2 border-secondary pl-4 resume-break-item">
                   <div className="flex justify-between items-start mb-1">
                     <div>
                       <h3 className="font-semibold">{exp.title}</h3>
@@ -122,14 +122,14 @@ const ResumePreview = ({ data }: ResumePreviewProps) => {
 
         {/* Education */}
         {data.education.length > 0 && (
-          <section>
+          <section className="resume-break-item">
             <h2 className={cn("text-lg font-semibold pb-2 mb-3 flex items-center gap-2", styles.sectionTitle)}>
               <GraduationCap className="w-5 h-5" />
               Education
             </h2>
             <div className="space-y-3">
               {data.education.map((edu) => (
-                <div key={edu.id} className="flex justify-between items-start">
+                <div key={edu.id} className="flex justify-between items-start resume-break-item">
                   <div>
                     <h3 className="font-semibold">{edu.degree}</h3>
                     <p className={cn("text-sm", styles.accent)}>{edu.institution}</p>
@@ -146,14 +146,14 @@ const ResumePreview = ({ data }: ResumePreviewProps) => {
 
         {/* Certifications */}
         {data.certifications.length > 0 && (
-          <section>
+          <section className="resume-break-item">
             <h2 className={cn("text-lg font-semibold pb-2 mb-3 flex items-center gap-2", styles.sectionTitle)}>
               <Award className="w-5 h-5" />
               Certifications
             </h2>
             <div className="grid grid-cols-2 gap-3">
               {data.certifications.map((cert) => (
-                <div key={cert.id}>
+                <div key={cert.id} className="resume-break-item">
                   <h3 className="font-medium text-sm">{cert.name}</h3>
                   <p className="text-xs text-muted-foreground">{cert.issuer} • {cert.date}</p>
                 </div>
@@ -164,14 +164,14 @@ const ResumePreview = ({ data }: ResumePreviewProps) => {
 
         {/* Projects */}
         {data.projects.length > 0 && (
-          <section>
+          <section className="resume-break-item">
             <h2 className={cn("text-lg font-semibold pb-2 mb-3 flex items-center gap-2", styles.sectionTitle)}>
               <FolderKanban className="w-5 h-5" />
               Projects
             </h2>
             <div className="space-y-3">
               {data.projects.map((project) => (
-                <div key={project.id}>
+                <div key={project.id} className="resume-break-item">
                   <h3 className="font-semibold">{project.name}</h3>
                   <p className="text-sm text-muted-foreground mb-1">{project.description}</p>
                   <div className="flex flex-wrap gap-1">
